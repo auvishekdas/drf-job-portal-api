@@ -190,6 +190,12 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **Recruiter Status Filtering & Case-Sensitivity Fix (`views.py`):** Resolved status mismatches across pending, accepted, and rejected recruiter views and used case-insensitive matching (`status__iexact='pending'`) so pending recruiters display properly without case conflicts.
 - **End-to-End Verification:** Tested user password updates and verified recruiter status filtering across pending, accepted, rejected, and all-recruiter views in the browser.
 
+## 📝 Today's Progress (Day 30)
+- **Recruiter Templates & Navigation (`add_job.html`, `change_passwordrecruiter.html`, `recruiter_home.html`):** Created `add_job.html`, `change_passwordrecruiter.html`, and `recruiter_home.html` with `recruiter_navigation.html` included, and added current/new/confirm password fields along with `error` (`"no"`, `"yes"`, `"not"`) handling.
+- **Navbar User Name Display (`recruiter_navigation.html` & `user_navigation.html`):** Added `request.user.first_name` and `request.user.last_name` to both recruiter and user navigation bars so the logged-in user's full name displays cleanly on the right side.
+- **Views & URL Routing (`views.py` & `urls.py`):** Implemented `change_passwordrecruiter` (with authentication and `check_password` verification) and `add_job` in `views.py`, registered their routes in `urls.py`, and fixed the missing `change_passworduser` URL route error.
+- **End-to-End Verification:** Verified current password, new/confirm password mismatch alerts, navbar name rendering for both user and recruiter, and password change flows in the browser.
+
 
 
 

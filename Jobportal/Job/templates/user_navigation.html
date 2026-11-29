@@ -81,7 +81,9 @@ white-space: nowrap;
         <a class="nav-link" href="{% url 'Logout' %}" ><i class="fa fa-sign-out mr-1"></i>Logout</a>
     </li>
 
-</ul>    
+</ul>
+
+    <a class="navbar-brand text-white pl-5 font-weight-bold" style="font-family: 'Monotype Corsiva' ; font-size: 20px ">{{request.user.first_name}} {{request.user.last_name}}</a>
 </nav>
 </body>   
 </html>

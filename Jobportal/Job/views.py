@@ -209,6 +209,26 @@ def change_passworduser(request):
     d = {'error':error}
     return render(request,'change_passworduser.html',d)
 
+def change_passwordrecruiter(request):
+    if not request.user.is_authenticated:
+        return redirect('recruiter_login')
+    error=""
+    if request.method=="POST":
+        c = request.POST['currentpassword']
+        n = request.POST['newpassword']
+        try:
+            u = User.objects.get(id=request.user.id)
+            if u.check_password(c):
+                u.set_password(n)
+                u.save()
+                error="no"
+            else:
+                error="not"
+        except:
+            error="yes"
+    d = {'error':error}
+    return render(request,'change_passwordrecruiter.html',d)
+
 def recruiter_accepted(request):
     if not request.user.is_authenticated:
         return redirect('admin_login')
@@ -229,6 +249,11 @@ def recruiter_all(request):
     data = RecruiterUser.objects.all()
     d = {'data':data}
     return render(request,'recruiter_all.html',d)
+
+def add_job(request):
+    if not request.user.is_authenticated:
+        return redirect('recruiter_login')
+    return render(request,'add_job.html')
 
 
 

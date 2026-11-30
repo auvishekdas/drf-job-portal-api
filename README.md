@@ -196,6 +196,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **Views & URL Routing (`views.py` & `urls.py`):** Implemented `change_passwordrecruiter` (with authentication and `check_password` verification) and `add_job` in `views.py`, registered their routes in `urls.py`, and fixed the missing `change_passworduser` URL route error.
 - **End-to-End Verification:** Verified current password, new/confirm password mismatch alerts, navbar name rendering for both user and recruiter, and password change flows in the browser.
 
+## 📝 Today's Progress (Day 31)
+- **Add Job Page & Form (`add_job.html`):** Added the "Add Job Details" heading inside `<marquee>`, created form fields for Job Title, Start Date, End Date, Salary/Per Month, Company Logo, Experience (in Years), Skills, Description, and the Submit button with `recruiter_navigation.html` and `footer.html` included, and removed leftover signup/error redirect blocks.
+- **Database Model & Migrations (`models.py`):** Created the `Job` model with `recruiter` (`ForeignKey` to `RecruiterUser`), `start_data`, `end_data`, `title`, `salary`, `image`, `description`, `experience`, `location`, `skills`, and `creationdate` fields along with `__str__` returning `self.title`, and ran `python manage.py makemigrations` followed by `python manage.py migrate`.
+- **Output & Browser Verification:** Verified the `/add_job` page, form layout, fields, and footer rendering in the browser.
+
 
 
 

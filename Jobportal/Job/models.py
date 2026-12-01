@@ -24,8 +24,8 @@ class RecruiterUser(models.Model):
 
 class Job(models.Model):
     recruiter = models.ForeignKey(RecruiterUser, on_delete=models.CASCADE)
-    start_data = models.DateField()
-    end_data = models.DateField()
+    start_date = models.DateField()
+    end_date = models.DateField()
     title = models.CharField(max_length=100)
     salary = models.FloatField(max_length=20)
     image = models.FileField()

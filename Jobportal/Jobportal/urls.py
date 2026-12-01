@@ -44,6 +44,7 @@ urlpatterns = [
     path('change_passwordrecruiter', change_passwordrecruiter, name = "change_passwordrecruiter"),
     path('change_passworduser', change_passworduser, name = "change_passworduser"),
     path('add_job', add_job, name = "add_job"),
+    path('job_list', job_list, name = "job_list"),
         
     
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  

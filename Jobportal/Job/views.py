@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from .models import *
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate,login,logout
+from datetime import date
 
 # Create your views here.
 
@@ -253,7 +254,44 @@ def recruiter_all(request):
 def add_job(request):
     if not request.user.is_authenticated:
         return redirect('recruiter_login')
-    return render(request,'add_job.html')
+    error = ""
+    if request.method=='POST':
+        jt = request.POST.get('jobtitle')
+        sd = request.POST.get('startdate')
+        ed = request.POST.get('enddate')
+        sa = request.POST.get('salary')
+        lo = request.FILES.get('logo')
+        exp = request.POST.get('experience')
+        loc = request.POST.get('location')
+        sk = request.POST.get('skills')
+        des = request.POST.get('description')
+        user = request.user
+        recruiter = RecruiterUser.objects.get(user=user)
+        try:
+            Job.objects.create(
+                recruiter=recruiter,
+                start_date=sd,
+                end_date=ed,
+                title=jt,
+                salary=sa,
+                image=lo,
+                description=des,
+                experience=exp,
+                location=loc,
+                skills=sk,
+                creationdate=date.today(),
+            )
+            error = "no"
+        except Exception as e:
+            print("ADD JOB ERROR:", repr(e))
+            error = "yes"
+    d = {'error':error}   
+    return render(request,'add_job.html',d)
+
+def job_list(request):
+    if not request.user.is_authenticated:
+        return redirect('recruiter_login')
+    return render(request,'job_list.html')
 
 
 

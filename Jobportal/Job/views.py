@@ -291,7 +291,11 @@ def add_job(request):
 def job_list(request):
     if not request.user.is_authenticated:
         return redirect('recruiter_login')
-    return render(request,'job_list.html')
+    user = request.user
+    recruiter = RecruiterUser.objects.get(user=user)
+    job = Job.objects.filter(recruiter=recruiter)
+    d = {'job':job}
+    return render(request,'job_list.html',d)
 
 
 

@@ -211,6 +211,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **View & Queryset Setup (`views.py`):** Connected `User` and `RecruiterUser` in the view to fetch job listings associated with the logged-in recruiter and pass `job` context to the template.
 - **Table Alignment & Action Fix (`job_list.html`):** Fixed a misclosed `</td>` tag that placed the `Delete` button outside the `Action` cell, kept `Edit` and `Delete` buttons together inside the same `<td>`, removed the duplicate `buttons.dataTables.min.js` script tag, and verified clean column alignment in the browser.
 
+## 📝 Today's Progress (Day 34)
+- **Edit Link & Routing (`job_list.html`, `urls.py`):** Linked the `Edit` action button in `job_list.html` to `{% url 'edit_jobdetails' i.id %}` and configured `<int:pid>` routing for `edit_jobdetails` in `urls.py`.
+- **Edit Job Form (`edit_jobdetails.html`):** Created the `edit_jobdetails.html` template with `recruiter_navigation.html`, the `Edit Job Details` marquee banner, pre-filled job fields, current start/end date hints, company logo preview/change option, and redirect/error alerts.
+- **Edit View & Bug Fixes (`views.py`, `edit_jobdetails.html`):** Implemented the `edit_jobdetails` view with authentication check and `POST` handling, switched from `Job.objects.create()` to updating the fetched `job` instance with `.save()` (conditionally updating dates and logo), and guarded `job.image.url` with `{% if job.image %}` to prevent missing-file errors.
+
 
 
 

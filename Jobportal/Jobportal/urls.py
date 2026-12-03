@@ -45,6 +45,7 @@ urlpatterns = [
     path('change_passworduser', change_passworduser, name = "change_passworduser"),
     path('add_job', add_job, name = "add_job"),
     path('job_list', job_list, name = "job_list"),
+    path('edit_jobdetails/<int:pid>',edit_jobdetails, name = "edit_jobdetails"),
         
     
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  

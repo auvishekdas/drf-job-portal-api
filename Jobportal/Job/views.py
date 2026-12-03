@@ -297,6 +297,48 @@ def job_list(request):
     d = {'job':job}
     return render(request,'job_list.html',d)
 
+def edit_jobdetails(request, pid):
+    if not request.user.is_authenticated:
+        return redirect('recruiter_login')
+
+    error = ""
+    job = Job.objects.get(id=pid)
+
+    if request.method == 'POST':
+        jt = request.POST.get('jobtitle')
+        sd = request.POST.get('startdate')
+        ed = request.POST.get('enddate')
+        sa = request.POST.get('salary')
+        lo = request.FILES.get('logo')
+        exp = request.POST.get('experience')
+        loc = request.POST.get('location')
+        sk = request.POST.get('skills')
+        des = request.POST.get('description')
+
+        try:
+            job.title = jt
+            if sd:
+                job.start_date = sd
+            if ed:
+                job.end_date = ed
+            job.salary = sa
+            job.experience = exp
+            job.location = loc
+            job.skills = sk
+            job.description = des
+
+            if lo:
+                job.image = lo
+
+            job.save()
+            error = "no"
+        except Exception as e:
+            print("EDIT JOB ERROR:", repr(e))
+            error = "yes"
+
+    d = {'error': error, 'job': job}
+    return render(request, 'edit_jobdetails.html', d)
+
 
 
 

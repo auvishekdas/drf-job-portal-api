@@ -216,6 +216,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **Edit Job Form (`edit_jobdetails.html`):** Created the `edit_jobdetails.html` template with `recruiter_navigation.html`, the `Edit Job Details` marquee banner, pre-filled job fields, current start/end date hints, company logo preview/change option, and redirect/error alerts.
 - **Edit View & Bug Fixes (`views.py`, `edit_jobdetails.html`):** Implemented the `edit_jobdetails` view with authentication check and `POST` handling, switched from `Job.objects.create()` to updating the fetched `job` instance with `.save()` (conditionally updating dates and logo), and guarded `job.image.url` with `{% if job.image %}` to prevent missing-file errors.
 
+## 📝 Today's Progress (Day 35)
+- **Circular Company Logo Styling & Verification (`edit_jobdetails.html`):** Added a `.company-logo-circle` style (`width: 100px`, `height: 100px`, `border-radius: 50%`, `object-fit: cover`, subtle border, and block display) to display the company logo as a circle without distortion while preserving the conditional image check and form behavior. After running the page in the browser, verified that the logo renders as the intended circle.
+- **Template & Styling Debugging:** Resolved a template block issue (`body` block duplication/structure error) and moved dimension/styling control into the top `<style>` block instead of relying on inline width/height attributes on the image tag so the circular layout works cleanly.
+
+
 
 
 

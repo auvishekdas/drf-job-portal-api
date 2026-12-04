@@ -4,6 +4,17 @@
 
 {% include 'recruiter_navigation.html' %}
 
+<style>
+    .company-logo-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dee2e6;
+        display: block;
+    }
+</style>
+
 <marquee style="font-family: 'Monotype Corsiva'; font-size: 25px; color: darksalmon; background-color: chocolate; font-weight: bold; margin-top: 1%;">
     Edit Job Details
 </marquee>
@@ -36,7 +47,7 @@
 
         <div class="form-group col-md-6">
             {% if job.image %}
-                <img src="{{ job.image.url }}" width="120" height="90" alt="Company Logo">
+                <img src="{{ job.image.url }}" alt="Company Logo" class="company-logo-circle">
             {% endif %}
             <label class="d-block mt-2">Change Your Company Logo</label>
             <input type="file" class="form-control" name="logo">

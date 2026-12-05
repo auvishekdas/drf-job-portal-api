@@ -101,7 +101,10 @@ def admin_home(request):
 def recruiter_home(request):
     if not request.user.is_authenticated:
         return redirect('recruiter_login')
-    return render(request,'recruiter_home.html')
+    user = request.user
+    recruiter = RecruiterUser.objects.get(user=user)
+    d = {'recruiter':recruiter}
+    return render(request,'recruiter_home.html',d)
 def Logout(request):
     logout(request)
     return redirect('index')

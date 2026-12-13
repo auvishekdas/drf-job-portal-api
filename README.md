@@ -220,9 +220,15 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **Circular Company Logo Styling & Verification (`edit_jobdetails.html`):** Added a `.company-logo-circle` style (`width: 100px`, `height: 100px`, `border-radius: 50%`, `object-fit: cover`, subtle border, and block display) to display the company logo as a circle without distortion while preserving the conditional image check and form behavior. After running the page in the browser, verified that the logo renders as the intended circle.
 - **Template & Styling Debugging:** Resolved a template block issue (`body` block duplication/structure error) and moved dimension/styling control into the top `<style>` block instead of relying on inline width/height attributes on the image tag so the circular layout works cleanly.
 
-## Today's Progress (Day 36)
+## 📝 Today's Progress (Day 36)
 - **Recruiter Profile Section (`recruiter_home.html`):** Added a marquee header for the recruiter profile, styled the background, and structured form fields for first name, last name, contact number, company, email address, gender, and company/recruiter image (`image.url`), along with success/error alert handling (`signup successful` / `something went wrong, please try again`).
 - **Recruiter View & Browser Verification (`views.py`):** Fetched the current `request.user` and queried the corresponding recruiter record (`user=user`) in the recruiter home view, then verified in the browser that the form layout and recruiter image render properly as an initial setup ahead of further updates.
+
+## 📝 Today's Progress (Day 37)
+- **Recruiter Home View (`views.py`):** Implemented authentication check for `recruiter_home`, fetched the logged-in `request.user` and matching recruiter record (`.filter(user=user).first()`), and passed `recruiter` and `user` to `recruiter_home.html`.
+- **Pre-filled Fields & Edit Options (`recruiter_home.html`):** Bound form field `value` attributes to existing data (`user.first_name`, `user.last_name`, `recruiter.mobile`, `recruiter.company`, and `user.email` with fallback to `user.username`), kept the email field `readonly` while keeping editable inputs, gender radio buttons, and file upload available for updating details.
+- **Gender, Circular Image & Layout Fixes (`recruiter_home.html`):** Fixed gender radio selection (`Male` / `Female` checked state), styled the profile image as a circular avatar (`border-radius: 50%; object-fit: cover;`), and fixed the broken `<div>` tag.
+- **Browser Verification:** Verified `/recruiter_home` in the browser and confirmed that first name, last name, contact number, company, email, selected gender, circular profile image, and edit options all render properly.
 
 
 

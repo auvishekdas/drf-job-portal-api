@@ -96,15 +96,18 @@ def user_home(request):
 def admin_home(request):
     if not request.user.is_authenticated:
         return redirect('admin_login')
-    return render(request,'admin_home.html')
+    return render(request,'admin_home.html') 
 
 def recruiter_home(request):
     if not request.user.is_authenticated:
         return redirect('recruiter_login')
     user = request.user
-    recruiter = RecruiterUser.objects.get(user=user)
-    d = {'recruiter':recruiter}
-    return render(request,'recruiter_home.html',d)
+    recruiter = RecruiterUser.objects.filter(user=user).first()
+    d = {
+        'recruiter': recruiter,
+        'user': user,
+    }
+    return render(request, 'recruiter_home.html', d)
 def Logout(request):
     logout(request)
     return redirect('index')

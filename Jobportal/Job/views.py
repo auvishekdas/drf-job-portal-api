@@ -103,9 +103,32 @@ def recruiter_home(request):
         return redirect('recruiter_login')
     user = request.user
     recruiter = RecruiterUser.objects.filter(user=user).first()
+    error = ""
+    if request.method=='POST':
+        f = request.POST.get('fname')
+        l = request.POST.get('lname')
+        c = request.POST.get('mobile')
+        g = request.POST.get('gender')
+        recruiter.user.first_name = f
+        recruiter.user.last_name = l
+        recruiter.mobile = c
+        recruiter.gender = g
+        try:
+            recruiter.user.save()
+            error="no"
+        except:
+            error="yes"
+
+        try:
+            i = request.FILES.get('img')
+            recruiter.img = i
+            recruiter.save()
+            error="no"
+        except:
+            pass
     d = {
         'recruiter': recruiter,
-        'user': user,
+        'error': error
     }
     return render(request, 'recruiter_home.html', d)
 def Logout(request):

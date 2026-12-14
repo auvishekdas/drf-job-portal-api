@@ -230,6 +230,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 - **Gender, Circular Image & Layout Fixes (`recruiter_home.html`):** Fixed gender radio selection (`Male` / `Female` checked state), styled the profile image as a circular avatar (`border-radius: 50%; object-fit: cover;`), and fixed the broken `<div>` tag.
 - **Browser Verification:** Verified `/recruiter_home` in the browser and confirmed that first name, last name, contact number, company, email, selected gender, circular profile image, and edit options all render properly.
 
+## 📝 Today's Progress (Day 38)
+* **Profile Update Logic (`views.py`):** Handled `POST` submissions in `recruiter_home` to read updated fields (`fname`, `lname`, `mobile`, `gender`) and uploaded profile image (`request.FILES.get('img')`), saving changes to the linked `User` and `RecruiterUser` records with `error` status tracking (`"no"` / `"yes"`) wrapped in `try...except` blocks.
+* **User Feedback & Redirect (`recruiter_home.html`):** Added conditional script alerts for `error == "no"` (`"Successfully Profile Updated"`) with `window.location` redirect back to `recruiter_home`, and `error == "yes"` (`"Something went wrong, Please Try Again"`).
+* **Browser Verification:** Tested profile edits and image upload flow in the browser and confirmed updated data persists along with the success alert and redirect.
+
 
 
 

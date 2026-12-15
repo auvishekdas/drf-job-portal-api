@@ -91,8 +91,41 @@ def recruiter_signup(request):
 def user_home(request):
     if not request.user.is_authenticated:
         return redirect('user_login')
-    return render(request,'user_home.html')
+    user = request.user
+    candidate = CandidateUser.objects.filter(user=user).first()
+    error = ""
 
+    if request.method == 'POST':
+        f = request.POST.get('fname')
+        l = request.POST.get('lname')
+        c = request.POST.get('mobile')
+        g = request.POST.get('gender')
+
+        candidate.user.first_name = f
+        candidate.user.last_name = l
+        candidate.mobile = c
+        candidate.gender = g
+
+        try:
+            candidate.user.save()
+            candidate.save()
+            error = "no"
+        except:
+            error = "yes"
+
+        try:
+            i = request.FILES.get('img')
+            if i:
+                candidate.img = i
+                candidate.save()
+        except:
+            pass
+
+    d = {
+        'candidate': candidate,
+        'error': error
+    }
+    return render(request, 'user_home.html', d)
 def admin_home(request):
     if not request.user.is_authenticated:
         return redirect('admin_login')

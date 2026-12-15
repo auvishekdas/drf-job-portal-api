@@ -235,6 +235,10 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **User Feedback & Redirect (`recruiter_home.html`):** Added conditional script alerts for `error == "no"` (`"Successfully Profile Updated"`) with `window.location` redirect back to `recruiter_home`, and `error == "yes"` (`"Something went wrong, Please Try Again"`).
 * **Browser Verification:** Tested profile edits and image upload flow in the browser and confirmed updated data persists along with the success alert and redirect.
 
+## 📝 Today's Progress (Day 39)
+* **Candidate Profile View & Bug Fixes (`views.py`):** Implemented and refined `user_home` to update candidate profile fields (`fname`, `lname`, `mobile`, `gender`) and uploaded profile images (`img`) across `User` and `CandidateUser` models, fixed `UnboundLocalError` on `GET` requests by properly aligning context dictionary `d` and `return render` outside the `POST` block, and guarded image updates with `if i:` to prevent accidental overwrites.
+* **Template & UI Refinements (`user_home.html`):** Updated candidate profile form and display bindings from `recruiter` to `candidate` (including email fallback to `candidate.user.username`), fixed radio button checked state (`candidate.gender|lower`), and styled the profile picture with circular framing (`border-radius: 50%`, `object-fit: cover`).
+* **Browser Verification:** Tested `user_home` in the browser, verified profile updates and circular profile image display after submission, and confirmed the success alert and redirect flow.
 
 
 

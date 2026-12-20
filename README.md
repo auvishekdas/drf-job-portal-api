@@ -240,6 +240,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Template & UI Refinements (`user_home.html`):** Updated candidate profile form and display bindings from `recruiter` to `candidate` (including email fallback to `candidate.user.username`), fixed radio button checked state (`candidate.gender|lower`), and styled the profile picture with circular framing (`border-radius: 50%`, `object-fit: cover`).
 * **Browser Verification:** Tested `user_home` in the browser, verified profile updates and circular profile image display after submission, and confirmed the success alert and redirect flow.
 
+## 📝 Today's Progress (Day 40)
+* **Latest Jobs View & Routing (`views.py`, `urls.py`):** Implemented `latest_jobs(request)` using `Job.objects.all().order_by('-start_date')` to fetch job listings ordered by latest start date, passed context `{'job': job}` to `latest_jobs.html`, and registered `path('latest_jobs', latest_jobs, name='latest_jobs')` in `urls.py`.
+* **Template, Navigation & DataTable (`latest_jobs.html`, `navigation.html`):** Created `latest_jobs.html` including `navigation.html`, kept the existing DataTable styling and export buttons (`Copy`, `Excel`, `CSV`, `PDF`), added columns (`S.No.`, `Company Name`, `Job Title`, `Location`, `Start Date`, `End Date`, `Action`) bound to `i.recruiter.company`, `i.title`, `i.location`, `i.start_date`, and `i.end_date`, and linked `Latest Jobs` in `navigation.html`.
+* **Browser Verification:** Tested `/latest_jobs` in the browser and confirmed the navigation link, `Latest Jobs` heading, sorted records, DataTable controls, and export buttons render properly.
+
 
 
 

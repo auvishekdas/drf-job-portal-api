@@ -401,6 +401,11 @@ def edit_jobdetails(request, pid):
     d = {'error': error, 'job': job}
     return render(request, 'edit_jobdetails.html', d)
 
+def latest_jobs(request):
+    job = Job.objects.all().order_by('-start_date')
+    d = {'job':job}
+    return render(request,'latest_jobs.html',d)
+
 
 
 

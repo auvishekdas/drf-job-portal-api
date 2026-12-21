@@ -406,6 +406,12 @@ def latest_jobs(request):
     d = {'job':job}
     return render(request,'latest_jobs.html',d)
 
+def user_latest_jobs(request):
+    job = Job.objects.all().order_by('-start_date')
+    d = {'job':job}
+    return render(request,'user_latest_jobs.html',d)
+
+
 
 
 

@@ -36,3 +36,11 @@ class Job(models.Model):
     creationdate = models.DateField()
     def _str_(self):
         return self.title
+
+class Apply(models.Model):
+    job = models.ForeignKey(Job, on_delete=models.CASCADE)
+    candidate = models.ForeignKey(CandidateUser, on_delete=models.CASCADE)
+    resume = models.FileField(null=True)
+    apply_date = models.DateField()
+    def _str_(self):
+        return self.id

@@ -46,6 +46,7 @@ urlpatterns = [
     path('add_job', add_job, name = "add_job"),
     path('job_list', job_list, name = "job_list"),
     path('latest_jobs', latest_jobs, name = "latest_jobs"),
+    path('user_latest_jobs', user_latest_jobs, name = "user_latest_jobs"),
     path('edit_jobdetails/<int:pid>',edit_jobdetails, name = "edit_jobdetails"),
         
     

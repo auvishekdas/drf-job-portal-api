@@ -48,6 +48,7 @@ urlpatterns = [
     path('latest_jobs', latest_jobs, name = "latest_jobs"),
     path('user_latest_jobs', user_latest_jobs, name = "user_latest_jobs"),
     path('edit_jobdetails/<int:pid>',edit_jobdetails, name = "edit_jobdetails"),
+    path('job_details/<int:pid>',job_details, name = "job_details"),
         
     
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  

@@ -408,8 +408,19 @@ def latest_jobs(request):
 
 def user_latest_jobs(request):
     job = Job.objects.all().order_by('-start_date')
-    d = {'job':job}
+    user = request.user
+    candidate = CandidateUser.objects.get(user=user)
+    data = Apply.objects.filter(candidate=candidate)
+    li = []
+    for i in data:
+        li.append(i.job.id)
+    d = {'job':job,'li':li}
     return render(request,'user_latest_jobs.html',d)
+
+def job_details(request,pid):
+    job = Job.objects.get(id=pid)
+    d = {'job':job}
+    return render(request,'job_details.html',d)
 
 
 

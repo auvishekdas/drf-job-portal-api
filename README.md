@@ -252,6 +252,13 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **View & Routing (`views.py`, `urls.py`):** Added `user_latest_jobs(request)` using `Job.objects.all().order_by('-start_date')`, passed `{'job': job}` to `user_latest_jobs.html`, and registered `path('user_latest_jobs', user_latest_jobs, name="user_latest_jobs")` in `urls.py`.
 * **End-to-End Browser Check:** Verified the logged-in user flow—signing in, opening Jobs, viewing sorted job rows, and accessing the `Apply` option.
 
+## 📝 Today's Progress (Day 42)
+* **Placeholder Template (`job_details.html`):** Created `job_details.html` as a blank placeholder to build out the full job details and application flow next.
+* **Dynamic Apply Link & Guard (`user_latest_jobs.html`):** Updated the action column to render `Applied` when `i.id` is in `li`, otherwise linking to `{% url 'job_details' i.id %}`.
+* **Applied IDs & Detail View (`views.py`):** Collected applied `job.id` values into `li` inside `user_latest_jobs` for the logged-in `CandidateUser`, and added `job_details(request, pid)` fetching `Job.objects.get(id=pid)`.
+* **Parameterized Routing (`urls.py`):** Registered `path('job_details/<int:pid>', job_details, name="job_details")`.
+* **Flow Check:** Verified `Login to apply` for guests, `Apply` after user login, and navigation to `/job_details/1` in the browser.
+
 
 
 

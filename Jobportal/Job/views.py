@@ -422,6 +422,11 @@ def job_details(request,pid):
     d = {'job':job}
     return render(request,'job_details.html',d)
 
+def applyjob(request,pid):
+    job = Job.objects.get(id=pid)
+    d = {'job':job}
+    return render(request,'applyjob.html',d)
+
 
 
 

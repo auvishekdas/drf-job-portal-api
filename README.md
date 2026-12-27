@@ -281,6 +281,13 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Navigation Include Fix:** Switched the top navigation bar to `{% include 'user_navigation.html' %}` so the authenticated user menu renders properly.
 * **Browser Verification:** Confirmed the updated navbar, job metadata, detailed sections, and action button rendered cleanly in the browser.
 
+## 📝 Today's Progress (Day 47)
+* **Job Details Card & Apply Link (`job_details.html`):** Wrapped the job summary in `div.container.shadow-lg.py-2.mb-2` with `col-md-4` and `col-md-6` columns, and linked the action button to `{% url 'applyjob' job.id %}`.
+* **Apply View & URL Routing (`views.py`, `urls.py`):** Added the `applyjob(request, pid)` view fetching `Job.objects.get(id=pid)` and registered `path('applyjob/<int:pid>', applyjob, name="applyjob")`.
+* **Template & Flow Verification:** Created `applyjob.html` (content scheduled for tomorrow) and verified in the browser that the expected `applyjob` URL and job ID resolve properly.
+
+
+
 
 
 

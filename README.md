@@ -286,6 +286,13 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Apply View & URL Routing (`views.py`, `urls.py`):** Added the `applyjob(request, pid)` view fetching `Job.objects.get(id=pid)` and registered `path('applyjob/<int:pid>', applyjob, name="applyjob")`.
 * **Template & Flow Verification:** Created `applyjob.html` (content scheduled for tomorrow) and verified in the browser that the expected `applyjob` URL and job ID resolve properly.
 
+## 📝 Today's Progress (Day 48)
+* **Template Setup & Navigation (`applyjob.html`):** Added `{% load static %}`, `{% block body %}`, `{% include 'user_navigation.html' %}`, DataTables CSS CDN links, and table alignment styles (`#example th`, `#example td`).
+* **Header & Card Layout:** Added the `Apply for Job` marquee banner and wrapped the form inside `div.container.shadow-lg.py-2.mb-2`.
+* **Resume Upload Form:** Built `<form method="post" enctype="multipart/form-data">` with a `form-row` layout, `Upload Your Resume` label, and `<input type="file" class="form-control" name="resume">` (CSRF token, submit button, and backend save logic planned next).
+* **Browser Verification:** Confirmed the navigation bar, heading, and file picker render properly on the apply page.
+
+
 
 
 

@@ -292,6 +292,12 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Resume Upload Form:** Built `<form method="post" enctype="multipart/form-data">` with a `form-row` layout, `Upload Your Resume` label, and `<input type="file" class="form-control" name="resume">` (CSRF token, submit button, and backend save logic planned next).
 * **Browser Verification:** Confirmed the navigation bar, heading, and file picker render properly on the apply page.
 
+## 📝 Today's Progress (Day 49)
+* **Submit Button Update (`applyjob.html`):** Added `<input type="submit" value="Submit" class="btn btn-danger mt-3">` inside the resume upload form (noted `btn-dange` typo and `{% csrf_token %}` for cleanup).
+* **Apply Job View Logic (`views.py`):** Implemented `applyjob(request, pid)` with authentication check (`user_login` redirect), `CandidateUser` and `Job` lookup, `date.today()` window checks (`close` / `notopen`), and `POST` resume handling via `Apply.objects.create(...)` with `error` context (`done`).
+* **Browser Verification:** Confirmed the `Submit` button renders beside `Choose File` on `/applyjob/<pid>/` with no immediate errors.
+* **Next Steps:** Add `{% csrf_token %}`, fix the `btn-danger` class name, verify `Apply` model fields (`resume`, `apply_date`) and indentation, and test a full end-to-end `POST` submission .
+
 
 
 

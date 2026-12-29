@@ -423,8 +423,23 @@ def job_details(request,pid):
     return render(request,'job_details.html',d)
 
 def applyjob(request,pid):
+    if not request.user.is_authenticated:
+        return redirect('user_login')
+    error=""
+    user = request.user
+    candidate = CandidateUser.objects.get(user=user)
     job = Job.objects.get(id=pid)
-    d = {'job':job}
+    date1 = date.today()
+    if job.end_date < date1:
+        error = "close"
+    elif job.start_date > date1:
+        error="notopen"
+    else:
+        if request.method == 'POST':
+            r = request.FILES['resume']
+            Apply.objects.create(job=job,candidate=candidate,resume=r,applydate=date.today())
+            error="done"
+    d = {'error': error}
     return render(request,'applyjob.html',d)
 
 

@@ -41,6 +41,6 @@ class Apply(models.Model):
     job = models.ForeignKey(Job, on_delete=models.CASCADE)
     candidate = models.ForeignKey(CandidateUser, on_delete=models.CASCADE)
     resume = models.FileField(null=True)
-    apply_date = models.DateField()
+    applydate = models.DateField()
     def _str_(self):
         return self.id

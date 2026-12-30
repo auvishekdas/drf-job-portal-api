@@ -31,6 +31,7 @@
 <div class="container shadow-lg py-2 mb-2">
 
 <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
     <div class="form-row">
         <label class="font-weight-bold">Upload Your Resume</label>
         <input type="file" class="form-control" name="resume">
@@ -39,5 +40,27 @@
     <input type="submit" value="Submit" class="btn btn-danger mt-3">
 </form>
 </div>
+
+{% if error == "close" %}
+<script>
+    alert("Application system is closed , last date is over");
+    window.location = '{% url "user_latest_jobs" %}'
+</script>
+{% endif %}
+
+{% if error == "notopen" %}
+<script>
+    alert("Application system is not open");
+    window.location = '{% url "user_latest_jobs" %}'
+</script>
+{% endif %}
+
+{% if error == "done" %}
+<script>
+    alert("Job Application successfully submited");
+    window.location = '{% url "user_latest_jobs" %}'
+</script>
+{% endif %}
+
 
 {% endblock %}

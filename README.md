@@ -298,6 +298,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Browser Verification:** Confirmed the `Submit` button renders beside `Choose File` on `/applyjob/<pid>/` with no immediate errors.
 * **Next Steps:** Add `{% csrf_token %}`, fix the `btn-danger` class name, verify `Apply` model fields (`resume`, `apply_date`) and indentation, and test a full end-to-end `POST` submission .
 
+## 📝 Today's Progress (Day 50)
+* **Conditional Alerts & Redirects (`applyjob.html`):** Added `{% csrf_token %}` inside the multipart resume upload form, fixed the `btn-danger` class typo, and added `{% if error == "close" %}`, `{% if error == "notopen" %}`, and `{% if error == "done" %}` blocks with `<script>` alert and redirect logic back to `user_latest_jobs` for closed applications, unopen application systems, and successful submissions.
+* **Model & Migration Fix (`models.py` & `migrations/`):** Removed the underscore from `Apply.applydate` to match `views.py`, ran `makemigrations` and `migrate`, and resolved both the `TypeError` on `Apply()` keyword arguments and the `OperationalError` (`table job_apply has no column named applydate`).
+* **End-to-End Verification:** Verified resume upload via `POST /applyjob/<pid>/` successfully, confirming the submission alert and the `Applied` state appearing on job listings.
+
 
 
 

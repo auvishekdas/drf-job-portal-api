@@ -442,10 +442,10 @@ def applyjob(request,pid):
     d = {'error': error}
     return render(request,'applyjob.html',d)
 
-
-
-
-
-
-
-
+def applied_candidate_list(request):
+    if not request.user.is_authenticated:
+        return redirect('recruiter_login')
+    data = Apply.objects.all()
+    
+    d = {'data': data}
+    return render(request,'applied_candidate_list.html',d)

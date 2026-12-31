@@ -303,6 +303,11 @@ Welcome to the **Django Job Portal API** project! This is a modern backend web a
 * **Model & Migration Fix (`models.py` & `migrations/`):** Removed the underscore from `Apply.applydate` to match `views.py`, ran `makemigrations` and `migrate`, and resolved both the `TypeError` on `Apply()` keyword arguments and the `OperationalError` (`table job_apply has no column named applydate`).
 * **End-to-End Verification:** Verified resume upload via `POST /applyjob/<pid>/` successfully, confirming the submission alert and the `Applied` state appearing on job listings.
 
+## 📝 Today's Progress (Day 51)
+* **Template Setup (`applied_candidate_list.html`):** Created the initial template with `{% load static %}`, `{% block body %}`, `{% include 'recruiter_navigation.html' %}`, a marquee heading for Applied Candidate List, and base alignment CSS for `#example` table columns.
+* **View Logic (`views.py`):** Added `applied_candidate_list(request)` with an authentication check redirecting unauthenticated users to `recruiter_login`, fetched `Apply.objects.all()`, and rendered `applied_candidate_list.html` with the `data` context.
+* **URL Routing (`urls.py`):** Added the `applied_candidate_list` path with `name="applied_candidate_list"` to wire up the new view.
+
 
 
 

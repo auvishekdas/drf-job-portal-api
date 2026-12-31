@@ -50,6 +50,7 @@ urlpatterns = [
     path('edit_jobdetails/<int:pid>',edit_jobdetails, name = "edit_jobdetails"),
     path('job_details/<int:pid>',job_details, name = "job_details"),
     path('applyjob/<int:pid>',applyjob, name = "applyjob"),
+    path('applied_candidate_list',applied_candidate_list, name = "applied_candidate_list"),
         
     
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  
